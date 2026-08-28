@@ -1,4 +1,4 @@
-/* 🌊 SEA THEME PORTFOLIO (Light Blue + Aqua) */
+/* 🌊 SEA THEME PORTFOLIO (Light Blue + Aqua) — Enhanced */
 * {
   box-sizing: border-box;
   scroll-behavior: smooth;
@@ -9,6 +9,7 @@
 body {
   font-family: "Poppins", sans-serif;
   background: linear-gradient(135deg, #b3ecff, #c2f0f7, #e0f7fa);
+  background-attachment: fixed;
   color: #033a49;
   overflow-x: hidden;
   transition: background 0.5s, color 0.5s;
@@ -17,6 +18,18 @@ body {
   justify-content: center;
   align-items: flex-start;
   padding: 40px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 160, 200, 0.08);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00b4d8, #009ec1);
+  border-radius: 10px;
 }
 
 /* ===== DASHBOARD LAYOUT ===== */
@@ -66,17 +79,29 @@ body {
   font-weight: 600;
   color: #0077a6;
   margin-top: 10px;
+  letter-spacing: 0.5px;
 }
 
 .profile-role {
   font-size: 1rem;
+  font-weight: 500;
   color: #046c8f;
-  margin-bottom: 20px;
+  margin-top: 4px;
+  margin-bottom: 6px;
+}
+
+.profile-tagline {
+  font-size: 0.85rem;
+  color: #0591b8;
+  opacity: 0.85;
+  margin-bottom: 22px;
+  letter-spacing: 0.3px;
 }
 
 .resume-btn {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   background: linear-gradient(90deg, #00b4d8, #009ec1);
   color: #fff;
   font-weight: 600;
@@ -126,11 +151,18 @@ body {
   overflow-y: auto;
 }
 
+.main-content section {
+  scroll-margin-top: 30px;
+}
+
 .section-title {
   font-size: 1.8rem;
   font-weight: 600;
   margin-bottom: 20px;
   color: #0077a6;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(0, 180, 216, 0.25);
+  display: inline-block;
 }
 
 .glass {
@@ -153,9 +185,43 @@ body {
   margin-bottom: 15px;
 }
 
+.summary {
+  line-height: 1.7;
+  color: #03465a;
+}
+
 .location {
   margin-bottom: 15px;
   line-height: 1.6;
+}
+
+/* Section headings inside cards (Professional Overview, Academic Background, etc.) */
+.glass h3 {
+  color: #0077a6;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+/* Extra-about block below the glass card */
+.extra-about {
+  padding: 0 5px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #046c8f;
+  margin-bottom: 10px;
+  letter-spacing: 0.3px;
+}
+
+.extra-about p {
+  line-height: 1.7;
+  color: #03465a;
+  margin-bottom: 12px;
+}
+.extra-about p:last-child {
+  margin-bottom: 0;
 }
 
 /* ===== LINKS ===== */
@@ -186,17 +252,24 @@ body {
   margin: 25px 0;
 }
 
-/* ===== EDUCATION ===== */
+/* ===== EDUCATION / CERTIFICATIONS / LEADERSHIP LISTS ===== */
 .education-list {
   list-style: none;
   margin-top: 10px;
 }
 .education-list li {
   margin-bottom: 18px;
+  line-height: 1.6;
+  padding-left: 14px;
+  border-left: 3px solid rgba(0, 180, 216, 0.35);
+}
+.education-list li strong {
+  color: #0077a6;
 }
 .year {
   color: #046c8f;
   font-size: 0.9rem;
+  font-weight: 500;
 }
 
 /* ===== SKILLS ===== */
@@ -231,9 +304,10 @@ body {
   width: var(--progress);
   background: linear-gradient(90deg, #00b4d8, #009ec1);
   border-radius: 10px;
+  transition: width 0.6s ease;
 }
 
-/* ===== PROJECTS ===== */
+/* ===== EXPERIENCE / PROJECTS / PUBLICATIONS ===== */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -243,16 +317,21 @@ body {
   background: rgba(255, 255, 255, 0.65);
   padding: 25px;
   border-radius: 15px;
-  transition: transform 0.3s ease, background 0.3s ease;
+  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
   color: #025f74;
 }
 .project-card:hover {
   transform: translateY(-5px);
   background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 25px rgba(0, 160, 200, 0.2);
 }
 .project-card h3 {
   color: #0077a6;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.project-card p {
+  line-height: 1.65;
 }
 .project-card a {
   color: #009ec1;
@@ -260,7 +339,41 @@ body {
   font-weight: 500;
 }
 
+/* Role / date metadata line inside experience & project cards */
+.role-meta {
+  font-size: 0.9rem;
+  color: #046c8f;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* Publications section reuses .project-card but give it a touch more emphasis */
+.publications-section .project-card {
+  border-left: 4px solid #00b4d8;
+}
+
 /* ===== CONTACT ===== */
+.contact-info p {
+  margin-bottom: 14px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #03465a;
+}
+.contact-info strong {
+  color: #0077a6;
+}
+.contact-info a {
+  color: #009ec1;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.contact-info a:hover {
+  color: #004f74;
+  text-decoration: underline;
+}
+
+/* Legacy contact form styling (kept in case a form is reintroduced) */
 .contact-section form {
   display: flex;
   flex-direction: column;
@@ -294,39 +407,7 @@ body {
   background: #009ec1;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 900px) {
-  .dashboard {
-    flex-direction: column;
-  }
-  .sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 1px solid rgba(0, 120, 180, 0.2);
-    flex-direction: row;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-  .profile-img-large {
-    width: 150px;
-    height: 150px;
-  }
-  .main-content {
-    padding: 30px 25px;
-  }
-}
-@media (max-width: 600px) {
-  .sidebar {
-    padding: 20px 10px;
-  }
-  .profile-img-large {
-    width: 120px;
-    height: 120px;
-  }
-  .main-content {
-    padding: 20px 15px;
-  }
-}
+/* ===== SKILLS DETAIL BLOCKS ===== */
 .technical-skills, .soft-skills {
   margin-top: 25px;
   background: rgba(255, 255, 255, 0.3);
@@ -361,4 +442,47 @@ body {
 .technical-skills li strong,
 .soft-skills li strong {
   color: #0077a6;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .dashboard {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 120, 180, 0.2);
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .profile-img-large {
+    width: 150px;
+    height: 150px;
+  }
+  .main-content {
+    padding: 30px 25px;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+}
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+  .sidebar {
+    padding: 20px 10px;
+  }
+  .profile-img-large {
+    width: 120px;
+    height: 120px;
+  }
+  .main-content {
+    padding: 20px 15px;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
